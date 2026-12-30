@@ -1,0 +1,1471 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "ca-cwelcc-childcare",
+  "cases": [
+    {
+      "id": "CA-CWELCC-01-ON-DEFAULT-62K-STRADDLE",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ca-cwelcc-2026-p2",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "ca-cwelcc-2026-p2"
+      ],
+      "derivation": [
+        "ON $22/day cap x 21d x 12m = $5,544.00; CRA T778 deduction $5,544.00 straddles $58,523 ($3,477 x 20.5% + $2,067 x 14.0% = $1,002.17); net annual $4,541.83."
+      ],
+      "input": {
+        "province": "ON",
+        "programType": "cwelcc",
+        "ageTier": "preschool",
+        "dtcEligible": "no",
+        "numChildren": "1",
+        "marketDailyFeeCad": "65.00",
+        "careDaysPerMonth": "21",
+        "monthsPerYear": "12",
+        "claimantMode": "lower_spouse_or_single",
+        "exceptionWeeks": "0",
+        "earnedIncomeCad": "62000.00",
+        "taxableIncomeCad": "62000.00"
+      },
+      "expected": {
+        "isPostMay2026": true,
+        "cwelccEligible": true,
+        "marketAnnualTotalCents": "1638000",
+        "annualParentCostCents": "554400",
+        "annualCwelccSavingsCents": "1083600",
+        "deductibleAmountCents": "554400",
+        "federalTaxSavingsCents": "100217",
+        "netAnnualCostCents": "454183",
+        "netMonthlyCostCents": "37849"
+      }
+    },
+    {
+      "id": "CA-CWELCC-02-ON-LOW-MARKET-18-PRESERVED",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ca-cwelcc-2026-p2",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "ca-cwelcc-2026-p2"
+      ],
+      "derivation": [
+        "ON preserves fees already below $22/day ($18/day x 21 x 12 = $4,536.00; 14% tax saved = $635.04)."
+      ],
+      "input": {
+        "province": "ON",
+        "programType": "cwelcc",
+        "ageTier": "preschool",
+        "dtcEligible": "no",
+        "numChildren": "1",
+        "marketDailyFeeCad": "18.00",
+        "careDaysPerMonth": "21",
+        "monthsPerYear": "12",
+        "claimantMode": "lower_spouse_or_single",
+        "exceptionWeeks": "0",
+        "earnedIncomeCad": "50000.00",
+        "taxableIncomeCad": "50000.00"
+      },
+      "expected": {
+        "annualParentCostCents": "453600",
+        "annualCwelccSavingsCents": "0",
+        "deductibleAmountCents": "453600",
+        "federalTaxSavingsCents": "63504",
+        "netAnnualCostCents": "390096"
+      }
+    },
+    {
+      "id": "CA-CWELCC-03-QC-965-ABATEMENT-80K",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ca-cwelcc-2026-p2",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "ca-cwelcc-2026-p2"
+      ],
+      "derivation": [
+        "QC 2026 reduced contribution $9.65/day x 21 x 12 = $2,431.80; 20.5% unabated = $498.52; x 0.835 (16.5% QC abatement) = $416.26; net $2,015.54."
+      ],
+      "input": {
+        "province": "QC",
+        "programType": "cwelcc",
+        "ageTier": "infant",
+        "dtcEligible": "no",
+        "numChildren": "1",
+        "marketDailyFeeCad": "55.00",
+        "careDaysPerMonth": "21",
+        "monthsPerYear": "12",
+        "claimantMode": "lower_spouse_or_single",
+        "exceptionWeeks": "0",
+        "earnedIncomeCad": "80000.00",
+        "taxableIncomeCad": "80000.00"
+      },
+      "expected": {
+        "isQuebec": true,
+        "annualParentCostCents": "243180",
+        "annualCwelccSavingsCents": "1142820",
+        "deductibleAmountCents": "243180",
+        "unabatedFederalTaxSavingsCents": "49852",
+        "federalTaxSavingsCents": "41626",
+        "netAnnualCostCents": "201554"
+      }
+    },
+    {
+      "id": "CA-CWELCC-04-AB-FLAT-32625-2KIDS-BPA-ZERO",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ca-cwelcc-2026-p2",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "ca-cwelcc-2026-p2"
+      ],
+      "derivation": [
+        "AB flat $326.25/mo x 2 x 12 = $7,830.00; 2/3 of $9,000 = $6,000.00 cap; taxable $9,000 <= $16,452 BPA -> $0.00 fed tax saved; net $7,830.00."
+      ],
+      "input": {
+        "province": "AB",
+        "programType": "cwelcc",
+        "ageTier": "preschool",
+        "dtcEligible": "no",
+        "numChildren": "2",
+        "marketDailyFeeCad": "60.00",
+        "careDaysPerMonth": "21",
+        "monthsPerYear": "12",
+        "claimantMode": "lower_spouse_or_single",
+        "exceptionWeeks": "0",
+        "earnedIncomeCad": "9000.00",
+        "taxableIncomeCad": "9000.00"
+      },
+      "expected": {
+        "annualParentCostCents": "783000",
+        "annualCwelccSavingsCents": "2241000",
+        "deductibleAmountCents": "600000",
+        "taxBeforeDeductionCents": "0",
+        "federalTaxSavingsCents": "0",
+        "netAnnualCostCents": "783000"
+      }
+    },
+    {
+      "id": "CA-CWELCC-05-AB-FLAT-32625-55K",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ca-cwelcc-2026-p2",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "ca-cwelcc-2026-p2"
+      ],
+      "derivation": [
+        "AB flat $326.25/mo x 2 x 12 = $7,830.00; $55k income -> 14% tax saved = $1,096.20; net $6,733.80."
+      ],
+      "input": {
+        "province": "AB",
+        "programType": "cwelcc",
+        "ageTier": "preschool",
+        "dtcEligible": "no",
+        "numChildren": "2",
+        "marketDailyFeeCad": "60.00",
+        "careDaysPerMonth": "21",
+        "monthsPerYear": "12",
+        "claimantMode": "lower_spouse_or_single",
+        "exceptionWeeks": "0",
+        "earnedIncomeCad": "55000.00",
+        "taxableIncomeCad": "55000.00"
+      },
+      "expected": {
+        "annualParentCostCents": "783000",
+        "deductibleAmountCents": "783000",
+        "federalTaxSavingsCents": "109620",
+        "netAnnualCostCents": "673380"
+      }
+    },
+    {
+      "id": "CA-CWELCC-06-AB-PARTTIME-230-8DAYS",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ca-cwelcc-2026-p2",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "ca-cwelcc-2026-p2"
+      ],
+      "derivation": [
+        "AB 8d/mo (50-99h proxy) -> flat $230.00/mo x 12 = $2,760.00; 14% tax saved = $386.40."
+      ],
+      "input": {
+        "province": "AB",
+        "programType": "cwelcc",
+        "ageTier": "preschool",
+        "dtcEligible": "no",
+        "numChildren": "1",
+        "marketDailyFeeCad": "60.00",
+        "careDaysPerMonth": "8",
+        "monthsPerYear": "12",
+        "claimantMode": "lower_spouse_or_single",
+        "exceptionWeeks": "0",
+        "earnedIncomeCad": "50000.00",
+        "taxableIncomeCad": "50000.00"
+      },
+      "expected": {
+        "parentMonthlyPerChildCents": "23000",
+        "annualParentCostCents": "276000",
+        "annualCwelccSavingsCents": "300000",
+        "federalTaxSavingsCents": "38640",
+        "netAnnualCostCents": "237360"
+      }
+    },
+    {
+      "id": "CA-CWELCC-07-AB-UNDER50H-5DAYS-MARKET",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ca-cwelcc-2026-p2",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "ca-cwelcc-2026-p2"
+      ],
+      "derivation": [
+        "AB 5d/mo (<50h proxy) does not auto-apply $230 -> pays market $60 x 5 x 12 = $3,600.00; 14% saved = $504.00."
+      ],
+      "input": {
+        "province": "AB",
+        "programType": "cwelcc",
+        "ageTier": "preschool",
+        "dtcEligible": "no",
+        "numChildren": "1",
+        "marketDailyFeeCad": "60.00",
+        "careDaysPerMonth": "5",
+        "monthsPerYear": "12",
+        "claimantMode": "lower_spouse_or_single",
+        "exceptionWeeks": "0",
+        "earnedIncomeCad": "50000.00",
+        "taxableIncomeCad": "50000.00"
+      },
+      "expected": {
+        "parentMonthlyPerChildCents": "30000",
+        "annualParentCostCents": "360000",
+        "annualCwelccSavingsCents": "0",
+        "federalTaxSavingsCents": "50400",
+        "netAnnualCostCents": "309600"
+      }
+    },
+    {
+      "id": "CA-CWELCC-08-AB-LOW-MARKET-FLAT-NOT-CAPPED",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ca-cwelcc-2026-p2",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "ca-cwelcc-2026-p2"
+      ],
+      "derivation": [
+        "AB official flat fee $326.25/mo is not overwritten by min(market, flat) even when market=$10/d ($210/mo)."
+      ],
+      "input": {
+        "province": "AB",
+        "programType": "cwelcc",
+        "ageTier": "preschool",
+        "dtcEligible": "no",
+        "numChildren": "1",
+        "marketDailyFeeCad": "10.00",
+        "careDaysPerMonth": "21",
+        "monthsPerYear": "12",
+        "claimantMode": "lower_spouse_or_single",
+        "exceptionWeeks": "0",
+        "earnedIncomeCad": "50000.00",
+        "taxableIncomeCad": "50000.00"
+      },
+      "expected": {
+        "parentMonthlyPerChildCents": "32625",
+        "annualParentCostCents": "391500",
+        "annualCwelccSavingsCents": "0"
+      }
+    },
+    {
+      "id": "CA-CWELCC-09-BC-CCFRI-INFANT-FLOOR-200",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ca-cwelcc-2026-p2",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "ca-cwelcc-2026-p2"
+      ],
+      "derivation": [
+        "BC CCFRI infant $1,050/mo - $900 = $150 -> clamped to $200/mo floor ($2,400/yr); 26% saved = $624.00; net $1,776.00."
+      ],
+      "input": {
+        "province": "BC",
+        "programType": "cwelcc",
+        "ageTier": "infant",
+        "dtcEligible": "no",
+        "numChildren": "1",
+        "marketDailyFeeCad": "50.00",
+        "careDaysPerMonth": "21",
+        "monthsPerYear": "12",
+        "claimantMode": "lower_spouse_or_single",
+        "exceptionWeeks": "0",
+        "earnedIncomeCad": "125000.00",
+        "taxableIncomeCad": "125000.00"
+      },
+      "expected": {
+        "parentMonthlyPerChildCents": "20000",
+        "annualParentCostCents": "240000",
+        "annualCwelccSavingsCents": "1020000",
+        "federalTaxSavingsCents": "62400",
+        "netAnnualCostCents": "177600"
+      }
+    },
+    {
+      "id": "CA-CWELCC-10-BC-CCFRI-INFANT-ABOVE-FLOOR",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ca-cwelcc-2026-p2",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "ca-cwelcc-2026-p2"
+      ],
+      "derivation": [
+        "BC CCFRI infant $1,365/mo - $900 = $465/mo ($5,580/yr); 26% saved = $1,450.80; net $4,129.20."
+      ],
+      "input": {
+        "province": "BC",
+        "programType": "cwelcc",
+        "ageTier": "infant",
+        "dtcEligible": "no",
+        "numChildren": "1",
+        "marketDailyFeeCad": "65.00",
+        "careDaysPerMonth": "21",
+        "monthsPerYear": "12",
+        "claimantMode": "lower_spouse_or_single",
+        "exceptionWeeks": "0",
+        "earnedIncomeCad": "125000.00",
+        "taxableIncomeCad": "125000.00"
+      },
+      "expected": {
+        "parentMonthlyPerChildCents": "46500",
+        "annualParentCostCents": "558000",
+        "annualCwelccSavingsCents": "1080000",
+        "federalTaxSavingsCents": "145080",
+        "netAnnualCostCents": "412920"
+      }
+    },
+    {
+      "id": "CA-CWELCC-11-BC-CCFRI-PRESCHOOL-545",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ca-cwelcc-2026-p2",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "ca-cwelcc-2026-p2"
+      ],
+      "derivation": [
+        "BC CCFRI preschool $1,050/mo - $545 = $505/mo ($6,060/yr); 20.5% saved = $1,242.30; net $4,817.70."
+      ],
+      "input": {
+        "province": "BC",
+        "programType": "cwelcc",
+        "ageTier": "preschool",
+        "dtcEligible": "no",
+        "numChildren": "1",
+        "marketDailyFeeCad": "50.00",
+        "careDaysPerMonth": "21",
+        "monthsPerYear": "12",
+        "claimantMode": "lower_spouse_or_single",
+        "exceptionWeeks": "0",
+        "earnedIncomeCad": "70000.00",
+        "taxableIncomeCad": "70000.00"
+      },
+      "expected": {
+        "parentMonthlyPerChildCents": "50500",
+        "annualParentCostCents": "606000",
+        "annualCwelccSavingsCents": "654000",
+        "federalTaxSavingsCents": "124230",
+        "netAnnualCostCents": "481770"
+      }
+    },
+    {
+      "id": "CA-CWELCC-12-BC-CCFRI-KINDER-320",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ca-cwelcc-2026-p2",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "ca-cwelcc-2026-p2"
+      ],
+      "derivation": [
+        "BC CCFRI kindergarten $840/mo - $320 = $520/mo ($6,240/yr); 20.5% saved = $1,279.20; net $4,960.80."
+      ],
+      "input": {
+        "province": "BC",
+        "programType": "cwelcc",
+        "ageTier": "kindergarten",
+        "dtcEligible": "no",
+        "numChildren": "1",
+        "marketDailyFeeCad": "40.00",
+        "careDaysPerMonth": "21",
+        "monthsPerYear": "12",
+        "claimantMode": "lower_spouse_or_single",
+        "exceptionWeeks": "0",
+        "earnedIncomeCad": "70000.00",
+        "taxableIncomeCad": "70000.00"
+      },
+      "expected": {
+        "parentMonthlyPerChildCents": "52000",
+        "annualParentCostCents": "624000",
+        "annualCwelccSavingsCents": "384000",
+        "federalTaxSavingsCents": "127920",
+        "netAnnualCostCents": "496080"
+      }
+    },
+    {
+      "id": "CA-CWELCC-13-BC-10DAY-FULLTIME-200",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ca-cwelcc-2026-p2",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "ca-cwelcc-2026-p2"
+      ],
+      "derivation": [
+        "BC $10-a-Day site 21d/mo capped at $200/mo ($2,400/yr); 20.5% saved = $492.00; net $1,908.00."
+      ],
+      "input": {
+        "province": "BC",
+        "programType": "bc_10_day",
+        "ageTier": "infant",
+        "dtcEligible": "no",
+        "numChildren": "1",
+        "marketDailyFeeCad": "65.00",
+        "careDaysPerMonth": "21",
+        "monthsPerYear": "12",
+        "claimantMode": "lower_spouse_or_single",
+        "exceptionWeeks": "0",
+        "earnedIncomeCad": "70000.00",
+        "taxableIncomeCad": "70000.00"
+      },
+      "expected": {
+        "parentMonthlyPerChildCents": "20000",
+        "annualParentCostCents": "240000",
+        "annualCwelccSavingsCents": "1398000",
+        "federalTaxSavingsCents": "49200",
+        "netAnnualCostCents": "190800"
+      }
+    },
+    {
+      "id": "CA-CWELCC-14-BC-10DAY-PARTTIME-12DAYS-120",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ca-cwelcc-2026-p2",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "ca-cwelcc-2026-p2"
+      ],
+      "derivation": [
+        "BC $10-a-Day site part-time 12d/mo = $10 x 12 = $120/mo ($1,440/yr); 20.5% saved = $295.20; net $1,144.80."
+      ],
+      "input": {
+        "province": "BC",
+        "programType": "bc_10_day",
+        "ageTier": "preschool",
+        "dtcEligible": "no",
+        "numChildren": "1",
+        "marketDailyFeeCad": "65.00",
+        "careDaysPerMonth": "12",
+        "monthsPerYear": "12",
+        "claimantMode": "lower_spouse_or_single",
+        "exceptionWeeks": "0",
+        "earnedIncomeCad": "70000.00",
+        "taxableIncomeCad": "70000.00"
+      },
+      "expected": {
+        "parentMonthlyPerChildCents": "12000",
+        "annualParentCostCents": "144000",
+        "annualCwelccSavingsCents": "792000",
+        "federalTaxSavingsCents": "29520",
+        "netAnnualCostCents": "114480"
+      }
+    },
+    {
+      "id": "CA-CWELCC-15-MB-10DAY-PRESCHOOL",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ca-cwelcc-2026-p2",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "ca-cwelcc-2026-p2"
+      ],
+      "derivation": [
+        "MB $10/day x 21 x 12 = $2,520.00; 14% saved = $352.80; net $2,167.20."
+      ],
+      "input": {
+        "province": "MB",
+        "programType": "cwelcc",
+        "ageTier": "preschool",
+        "dtcEligible": "no",
+        "numChildren": "1",
+        "marketDailyFeeCad": "45.00",
+        "careDaysPerMonth": "21",
+        "monthsPerYear": "12",
+        "claimantMode": "lower_spouse_or_single",
+        "exceptionWeeks": "0",
+        "earnedIncomeCad": "50000.00",
+        "taxableIncomeCad": "50000.00"
+      },
+      "expected": {
+        "annualParentCostCents": "252000",
+        "annualCwelccSavingsCents": "882000",
+        "federalTaxSavingsCents": "35280",
+        "netAnnualCostCents": "216720"
+      }
+    },
+    {
+      "id": "CA-CWELCC-16-MB-10DAY-SCHOOLAGE-ELIGIBLE",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ca-cwelcc-2026-p2",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "ca-cwelcc-2026-p2"
+      ],
+      "derivation": [
+        "MB covers eligible full-day school-age at $10/day ($2,520/yr); CRA T778 limit $5,000; 14% saved = $352.80."
+      ],
+      "input": {
+        "province": "MB",
+        "programType": "cwelcc",
+        "ageTier": "school_age",
+        "dtcEligible": "no",
+        "numChildren": "1",
+        "marketDailyFeeCad": "35.00",
+        "careDaysPerMonth": "21",
+        "monthsPerYear": "12",
+        "claimantMode": "lower_spouse_or_single",
+        "exceptionWeeks": "0",
+        "earnedIncomeCad": "50000.00",
+        "taxableIncomeCad": "50000.00"
+      },
+      "expected": {
+        "cwelccEligible": true,
+        "perChildAnnualLimitCents": "500000",
+        "annualParentCostCents": "252000",
+        "federalTaxSavingsCents": "35280"
+      }
+    },
+    {
+      "id": "CA-CWELCC-17-NL-10DAY-SCHOOLAGE-ELIGIBLE",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ca-cwelcc-2026-p2",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "ca-cwelcc-2026-p2"
+      ],
+      "derivation": [
+        "NL covers eligible full-day school-age at $10/day ($2,520/yr); 14% saved = $352.80."
+      ],
+      "input": {
+        "province": "NL",
+        "programType": "cwelcc",
+        "ageTier": "school_age",
+        "dtcEligible": "no",
+        "numChildren": "1",
+        "marketDailyFeeCad": "35.00",
+        "careDaysPerMonth": "21",
+        "monthsPerYear": "12",
+        "claimantMode": "lower_spouse_or_single",
+        "exceptionWeeks": "0",
+        "earnedIncomeCad": "50000.00",
+        "taxableIncomeCad": "50000.00"
+      },
+      "expected": {
+        "cwelccEligible": true,
+        "annualParentCostCents": "252000",
+        "federalTaxSavingsCents": "35280"
+      }
+    },
+    {
+      "id": "CA-CWELCC-18-PE-10DAY-INFANT",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ca-cwelcc-2026-p2",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "ca-cwelcc-2026-p2"
+      ],
+      "derivation": [
+        "PE $10/day x 21 x 12 = $2,520.00; savings $7,560.00; 14% saved = $352.80."
+      ],
+      "input": {
+        "province": "PE",
+        "programType": "cwelcc",
+        "ageTier": "infant",
+        "dtcEligible": "no",
+        "numChildren": "1",
+        "marketDailyFeeCad": "40.00",
+        "careDaysPerMonth": "21",
+        "monthsPerYear": "12",
+        "claimantMode": "lower_spouse_or_single",
+        "exceptionWeeks": "0",
+        "earnedIncomeCad": "50000.00",
+        "taxableIncomeCad": "50000.00"
+      },
+      "expected": {
+        "annualParentCostCents": "252000",
+        "annualCwelccSavingsCents": "756000",
+        "federalTaxSavingsCents": "35280"
+      }
+    },
+    {
+      "id": "CA-CWELCC-19-SK-FLAT-21750-10DAYS",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ca-cwelcc-2026-p2",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "ca-cwelcc-2026-p2"
+      ],
+      "derivation": [
+        "SK >=10 days/mo triggers flat $217.50/mo ($2,610/yr); 14% saved = $365.40; net $2,244.60."
+      ],
+      "input": {
+        "province": "SK",
+        "programType": "cwelcc",
+        "ageTier": "preschool",
+        "dtcEligible": "no",
+        "numChildren": "1",
+        "marketDailyFeeCad": "45.00",
+        "careDaysPerMonth": "10",
+        "monthsPerYear": "12",
+        "claimantMode": "lower_spouse_or_single",
+        "exceptionWeeks": "0",
+        "earnedIncomeCad": "50000.00",
+        "taxableIncomeCad": "50000.00"
+      },
+      "expected": {
+        "parentMonthlyPerChildCents": "21750",
+        "annualParentCostCents": "261000",
+        "annualCwelccSavingsCents": "279000",
+        "federalTaxSavingsCents": "36540",
+        "netAnnualCostCents": "224460"
+      }
+    },
+    {
+      "id": "CA-CWELCC-20-SK-DAILY-10-9DAYS",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ca-cwelcc-2026-p2",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "ca-cwelcc-2026-p2"
+      ],
+      "derivation": [
+        "SK <10 days/mo (9d) uses $10/day = $90/mo ($1,080/yr); 14% saved = $151.20; net $928.80."
+      ],
+      "input": {
+        "province": "SK",
+        "programType": "cwelcc",
+        "ageTier": "preschool",
+        "dtcEligible": "no",
+        "numChildren": "1",
+        "marketDailyFeeCad": "45.00",
+        "careDaysPerMonth": "9",
+        "monthsPerYear": "12",
+        "claimantMode": "lower_spouse_or_single",
+        "exceptionWeeks": "0",
+        "earnedIncomeCad": "50000.00",
+        "taxableIncomeCad": "50000.00"
+      },
+      "expected": {
+        "parentMonthlyPerChildCents": "9000",
+        "annualParentCostCents": "108000",
+        "annualCwelccSavingsCents": "378000",
+        "federalTaxSavingsCents": "15120",
+        "netAnnualCostCents": "92880"
+      }
+    },
+    {
+      "id": "CA-CWELCC-21-NB-PRE-MAY-21-INFANT",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ca-cwelcc-2026-p1",
+      "evaluationDate": "2026-04-30",
+      "sourceRefs": [
+        "ca-cwelcc-2026-p1"
+      ],
+      "derivation": [
+        "NB pre-May 1 (2026-04-30) major-city infant cap $21/day x 21 x 12 = $5,292.00; 14% saved = $740.88; net $4,551.12."
+      ],
+      "input": {
+        "province": "NB",
+        "programType": "cwelcc",
+        "ageTier": "infant",
+        "dtcEligible": "no",
+        "numChildren": "1",
+        "marketDailyFeeCad": "45.00",
+        "careDaysPerMonth": "21",
+        "monthsPerYear": "12",
+        "claimantMode": "lower_spouse_or_single",
+        "exceptionWeeks": "0",
+        "earnedIncomeCad": "50000.00",
+        "taxableIncomeCad": "50000.00"
+      },
+      "expected": {
+        "isPostMay2026": false,
+        "annualParentCostCents": "529200",
+        "annualCwelccSavingsCents": "604800",
+        "federalTaxSavingsCents": "74088",
+        "netAnnualCostCents": "455112"
+      }
+    },
+    {
+      "id": "CA-CWELCC-22-NB-POST-MAY-19-INFANT",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ca-cwelcc-2026-p2",
+      "evaluationDate": "2026-05-01",
+      "sourceRefs": [
+        "ca-cwelcc-2026-p2"
+      ],
+      "derivation": [
+        "NB from 2026-05-01 harmonized infant cap $19/day x 21 x 12 = $4,788.00; 14% saved = $670.32; net $4,117.68."
+      ],
+      "input": {
+        "province": "NB",
+        "programType": "cwelcc",
+        "ageTier": "infant",
+        "dtcEligible": "no",
+        "numChildren": "1",
+        "marketDailyFeeCad": "45.00",
+        "careDaysPerMonth": "21",
+        "monthsPerYear": "12",
+        "claimantMode": "lower_spouse_or_single",
+        "exceptionWeeks": "0",
+        "earnedIncomeCad": "50000.00",
+        "taxableIncomeCad": "50000.00"
+      },
+      "expected": {
+        "isPostMay2026": true,
+        "annualParentCostCents": "478800",
+        "annualCwelccSavingsCents": "655200",
+        "federalTaxSavingsCents": "67032",
+        "netAnnualCostCents": "411768"
+      }
+    },
+    {
+      "id": "CA-CWELCC-23-NB-POST-MAY-16-PRESCHOOL",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ca-cwelcc-2026-p2",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "ca-cwelcc-2026-p2"
+      ],
+      "derivation": [
+        "NB harmonized preschool cap $16/day x 21 x 12 = $4,032.00; 14% saved = $564.48; net $3,467.52."
+      ],
+      "input": {
+        "province": "NB",
+        "programType": "cwelcc",
+        "ageTier": "preschool",
+        "dtcEligible": "no",
+        "numChildren": "1",
+        "marketDailyFeeCad": "40.00",
+        "careDaysPerMonth": "21",
+        "monthsPerYear": "12",
+        "claimantMode": "lower_spouse_or_single",
+        "exceptionWeeks": "0",
+        "earnedIncomeCad": "50000.00",
+        "taxableIncomeCad": "50000.00"
+      },
+      "expected": {
+        "annualParentCostCents": "403200",
+        "annualCwelccSavingsCents": "604800",
+        "federalTaxSavingsCents": "56448",
+        "netAnnualCostCents": "346752"
+      }
+    },
+    {
+      "id": "CA-CWELCC-24-NS-DAILY-REDUCTION-23-INFANT",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ca-cwelcc-2026-p2",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "ca-cwelcc-2026-p2"
+      ],
+      "derivation": [
+        "NS official infant flat reduction $23.00/day ($45 - $23 = $22/day -> $5,544/yr); 14% saved = $776.16; net $4,767.84."
+      ],
+      "input": {
+        "province": "NS",
+        "programType": "cwelcc",
+        "ageTier": "infant",
+        "dtcEligible": "no",
+        "numChildren": "1",
+        "marketDailyFeeCad": "45.00",
+        "careDaysPerMonth": "21",
+        "monthsPerYear": "12",
+        "claimantMode": "lower_spouse_or_single",
+        "exceptionWeeks": "0",
+        "earnedIncomeCad": "50000.00",
+        "taxableIncomeCad": "50000.00"
+      },
+      "expected": {
+        "annualParentCostCents": "554400",
+        "annualCwelccSavingsCents": "579600",
+        "federalTaxSavingsCents": "77616",
+        "netAnnualCostCents": "476784"
+      }
+    },
+    {
+      "id": "CA-CWELCC-25-NS-DAILY-REDUCTION-1825-PRESCHOOL",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ca-cwelcc-2026-p2",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "ca-cwelcc-2026-p2"
+      ],
+      "derivation": [
+        "NS official toddler/preschool flat reduction $18.25/day ($40 - $18.25 = $21.75/day -> $5,481/yr); 14% saved = $767.34."
+      ],
+      "input": {
+        "province": "NS",
+        "programType": "cwelcc",
+        "ageTier": "preschool",
+        "dtcEligible": "no",
+        "numChildren": "1",
+        "marketDailyFeeCad": "40.00",
+        "careDaysPerMonth": "21",
+        "monthsPerYear": "12",
+        "claimantMode": "lower_spouse_or_single",
+        "exceptionWeeks": "0",
+        "earnedIncomeCad": "50000.00",
+        "taxableIncomeCad": "50000.00"
+      },
+      "expected": {
+        "annualParentCostCents": "548100",
+        "annualCwelccSavingsCents": "459900",
+        "federalTaxSavingsCents": "76734",
+        "netAnnualCostCents": "471366"
+      }
+    },
+    {
+      "id": "CA-CWELCC-26-UNSUBSIDIZED-DTC-PARTC-36WKS",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ca-cwelcc-2026-p2",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "ca-cwelcc-2026-p2"
+      ],
+      "derivation": [
+        "Unsubsidized DTC school-age $13,200/yr; DTC limit $11,000; Part C weekly cap $275 x 36w = $9,900 binds; 26% saved = $2,574.00; net $10,626.00."
+      ],
+      "input": {
+        "province": "ON",
+        "programType": "unsubsidized",
+        "ageTier": "school_age",
+        "dtcEligible": "yes",
+        "numChildren": "1",
+        "marketDailyFeeCad": "55.00",
+        "careDaysPerMonth": "20",
+        "monthsPerYear": "12",
+        "claimantMode": "higher_spouse_exception",
+        "exceptionWeeks": "36",
+        "earnedIncomeCad": "140000.00",
+        "taxableIncomeCad": "140000.00"
+      },
+      "expected": {
+        "cwelccEligible": false,
+        "perChildAnnualLimitCents": "1100000",
+        "weeklyExceptionCapCents": "990000",
+        "annualParentCostCents": "1320000",
+        "annualCwelccSavingsCents": "0",
+        "deductibleAmountCents": "990000",
+        "federalTaxSavingsCents": "257400",
+        "netAnnualCostCents": "1062600"
+      }
+    },
+    {
+      "id": "CA-CWELCC-27-SEPARATE-EARNED-VS-TAXABLE",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ca-cwelcc-2026-p2",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "ca-cwelcc-2026-p2"
+      ],
+      "derivation": [
+        "Earned $6,000 -> 2/3 cap $4,000 binds below $5,544 cost; Taxable $65,000 -> $4,000 deducted in 20.5% bracket = $820.00 saved."
+      ],
+      "input": {
+        "province": "ON",
+        "programType": "cwelcc",
+        "ageTier": "preschool",
+        "dtcEligible": "no",
+        "numChildren": "1",
+        "marketDailyFeeCad": "65.00",
+        "careDaysPerMonth": "21",
+        "monthsPerYear": "12",
+        "claimantMode": "lower_spouse_or_single",
+        "exceptionWeeks": "0",
+        "earnedIncomeCad": "6000.00",
+        "taxableIncomeCad": "65000.00"
+      },
+      "expected": {
+        "earnedIncomeCapCents": "400000",
+        "deductibleAmountCents": "400000",
+        "federalTaxSavingsCents": "82000",
+        "netAnnualCostCents": "472400"
+      }
+    },
+    {
+      "id": "CA-CWELCC-28-BPA-STRADDLE-18000",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ca-cwelcc-2026-p2",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "ca-cwelcc-2026-p2"
+      ],
+      "derivation": [
+        "Taxable $18,000 straddles $16,452 BPA: tax before = $2,520.00 - $2,303.28 = $216.72; tax after ($12,456) = $0.00; saved = $216.72."
+      ],
+      "input": {
+        "province": "ON",
+        "programType": "cwelcc",
+        "ageTier": "preschool",
+        "dtcEligible": "no",
+        "numChildren": "1",
+        "marketDailyFeeCad": "65.00",
+        "careDaysPerMonth": "21",
+        "monthsPerYear": "12",
+        "claimantMode": "lower_spouse_or_single",
+        "exceptionWeeks": "0",
+        "earnedIncomeCad": "18000.00",
+        "taxableIncomeCad": "18000.00"
+      },
+      "expected": {
+        "deductibleAmountCents": "554400",
+        "taxBeforeDeductionCents": "21672",
+        "taxAfterDeductionCents": "0",
+        "federalTaxSavingsCents": "21672",
+        "netAnnualCostCents": "532728"
+      }
+    },
+    {
+      "id": "CA-CWELCC-29-BPA-PHASEDOWN-220K",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ca-cwelcc-2026-p2",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "ca-cwelcc-2026-p2"
+      ],
+      "derivation": [
+        "CRA T4127 2026 BPA phase-down ($181,440-$258,482): $220k -> $212k (-$8,000 cap) saves $2,320.00 (29% bracket) + $23.59 (BPA restoration from $2,189.56 to $2,213.15) = $2,343.59."
+      ],
+      "input": {
+        "province": "ON",
+        "programType": "unsubsidized",
+        "ageTier": "preschool",
+        "dtcEligible": "no",
+        "numChildren": "1",
+        "marketDailyFeeCad": "65.00",
+        "careDaysPerMonth": "21",
+        "monthsPerYear": "12",
+        "claimantMode": "lower_spouse_or_single",
+        "exceptionWeeks": "0",
+        "earnedIncomeCad": "220000.00",
+        "taxableIncomeCad": "220000.00"
+      },
+      "expected": {
+        "annualParentCostCents": "1638000",
+        "deductibleAmountCents": "800000",
+        "taxBeforeDeductionCents": "4592577",
+        "taxAfterDeductionCents": "4358218",
+        "federalTaxSavingsCents": "234359",
+        "netAnnualCostCents": "1403641"
+      }
+    },
+    {
+      "id": "CA-CWELCC-30-BC-CCFRI-PARTTIME-10DAYS",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ca-cwelcc-2026-p2",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "ca-cwelcc-2026-p2"
+      ],
+      "derivation": [
+        "BC CCFRI part-time 10d/mo (10/20 pro-rata): market $650/mo - $450 pro-rated infant reduction = $200/mo (>= $100 pro-rated floor) -> $2,400/yr; 20.5% saved = $492.00; net $1,908.00."
+      ],
+      "input": {
+        "province": "BC",
+        "programType": "cwelcc",
+        "ageTier": "infant",
+        "dtcEligible": "no",
+        "numChildren": "1",
+        "marketDailyFeeCad": "65.00",
+        "careDaysPerMonth": "10",
+        "monthsPerYear": "12",
+        "claimantMode": "lower_spouse_or_single",
+        "exceptionWeeks": "0",
+        "earnedIncomeCad": "70000.00",
+        "taxableIncomeCad": "70000.00"
+      },
+      "expected": {
+        "parentMonthlyPerChildCents": "20000",
+        "annualParentCostCents": "240000",
+        "annualCwelccSavingsCents": "540000",
+        "federalTaxSavingsCents": "49200",
+        "netAnnualCostCents": "190800"
+      }
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "signed": false,
+      "min": "0",
+      "max": "200000000",
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "62,000.00",
+        null
+      ],
+      "extra": [
+        [
+          "62000.00",
+          6200000
+        ],
+        [
+          "65.00",
+          6500
+        ],
+        [
+          "9.65",
+          965
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "62000.123",
+          null
+        ]
+      ],
+      "basis": "CA-CWELCC-AMOUNT-001: Exact CAD cents (0.00..2000000.00) with decimal dot"
+    },
+    "fields": {
+      "marketDailyFeeField": {
+        "field": "marketDailyFeeCad",
+        "outputId": "annualParentCostCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "65.00",
+          554400
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "abc",
+            null
+          ],
+          [
+            "500.01",
+            null
+          ],
+          [
+            "65,00",
+            null
+          ]
+        ],
+        "basis": "CA-CWELCC-FIELD-DAILY-FEE"
+      },
+      "earnedIncomeField": {
+        "field": "earnedIncomeCad",
+        "outputId": "deductibleAmountCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "62000.00",
+          554400
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "abc",
+            null
+          ],
+          [
+            "2000000.01",
+            null
+          ]
+        ],
+        "basis": "CA-CWELCC-FIELD-EARNED-INCOME"
+      },
+      "taxableIncomeField": {
+        "field": "taxableIncomeCad",
+        "outputId": "federalTaxSavingsCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "62000.00",
+          100217
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "abc",
+            null
+          ],
+          [
+            "2000000.01",
+            null
+          ]
+        ],
+        "basis": "CA-CWELCC-FIELD-TAXABLE-INCOME"
+      },
+      "careDaysField": {
+        "field": "careDaysPerMonth",
+        "outputId": "annualParentCostCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "21",
+          554400
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0",
+            null
+          ],
+          [
+            "24",
+            null
+          ],
+          [
+            "10.5",
+            null
+          ],
+          [
+            "abc",
+            null
+          ]
+        ],
+        "basis": "CA-CWELCC-FIELD-CARE-DAYS"
+      },
+      "bc10DayCrossGuardField": {
+        "field": "programType",
+        "outputId": "annualParentCostCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          {
+            "province": "BC",
+            "programType": "bc_10_day"
+          },
+          240000
+        ],
+        "cases": [
+          [
+            {
+              "province": "ON",
+              "programType": "bc_10_day"
+            },
+            null
+          ],
+          [
+            {
+              "province": "QC",
+              "programType": "bc_10_day"
+            },
+            null
+          ]
+        ],
+        "basis": "CA-CWELCC-CROSSFIELD-BC10DAY"
+      }
+    },
+    "boundaries": {
+      "onDailyCap22Boundary": {
+        "field": "marketDailyFeeCad",
+        "outputId": "annualParentCostCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          "21.00",
+          529200
+        ],
+        "at": [
+          "22.00",
+          554400
+        ],
+        "after": [
+          "23.00",
+          554400
+        ],
+        "basis": "CA-CWELCC-BOUNDARY-ON-22-CAP"
+      },
+      "sk10DayFlatBoundary": {
+        "field": "careDaysPerMonth",
+        "outputId": "parentMonthlyPerChildCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "province": "SK",
+            "careDaysPerMonth": "9"
+          },
+          9000
+        ],
+        "at": [
+          {
+            "province": "SK",
+            "careDaysPerMonth": "10"
+          },
+          21750
+        ],
+        "after": [
+          {
+            "province": "SK",
+            "careDaysPerMonth": "11"
+          },
+          21750
+        ],
+        "basis": "CA-CWELCC-BOUNDARY-SK-10D-FLAT"
+      },
+      "abPartTime6DayBoundary": {
+        "field": "careDaysPerMonth",
+        "outputId": "parentMonthlyPerChildCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "province": "AB",
+            "marketDailyFeeCad": "60.00",
+            "careDaysPerMonth": "5"
+          },
+          30000
+        ],
+        "at": [
+          {
+            "province": "AB",
+            "marketDailyFeeCad": "60.00",
+            "careDaysPerMonth": "6"
+          },
+          23000
+        ],
+        "after": [
+          {
+            "province": "AB",
+            "marketDailyFeeCad": "60.00",
+            "careDaysPerMonth": "7"
+          },
+          23000
+        ],
+        "basis": "CA-CWELCC-BOUNDARY-AB-6D-PT"
+      },
+      "abFullTime12DayBoundary": {
+        "field": "careDaysPerMonth",
+        "outputId": "parentMonthlyPerChildCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "province": "AB",
+            "careDaysPerMonth": "11"
+          },
+          23000
+        ],
+        "at": [
+          {
+            "province": "AB",
+            "careDaysPerMonth": "12"
+          },
+          32625
+        ],
+        "after": [
+          {
+            "province": "AB",
+            "careDaysPerMonth": "13"
+          },
+          32625
+        ],
+        "basis": "CA-CWELCC-BOUNDARY-AB-12D-FT"
+      },
+      "bcCcfriFloor200Boundary": {
+        "field": "marketDailyFeeCad",
+        "outputId": "parentMonthlyPerChildCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "province": "BC",
+            "ageTier": "infant",
+            "careDaysPerMonth": "20",
+            "marketDailyFeeCad": "54.00"
+          },
+          20000
+        ],
+        "at": [
+          {
+            "province": "BC",
+            "ageTier": "infant",
+            "careDaysPerMonth": "20",
+            "marketDailyFeeCad": "55.00"
+          },
+          20000
+        ],
+        "after": [
+          {
+            "province": "BC",
+            "ageTier": "infant",
+            "careDaysPerMonth": "20",
+            "marketDailyFeeCad": "56.00"
+          },
+          22000
+        ],
+        "basis": "CA-CWELCC-BOUNDARY-BC-FLOOR-200"
+      },
+      "nbMay1TimelineSwitch": {
+        "field": "province",
+        "outputId": "annualParentCostCents",
+        "before": [
+          {
+            "province": "NB",
+            "ageTier": "infant",
+            "marketDailyFeeCad": "45.00",
+            "evaluationDate": "2026-04-30"
+          },
+          529200
+        ],
+        "at": [
+          {
+            "province": "NB",
+            "ageTier": "infant",
+            "marketDailyFeeCad": "45.00",
+            "evaluationDate": "2026-05-01"
+          },
+          478800
+        ],
+        "after": [
+          {
+            "province": "NB",
+            "ageTier": "infant",
+            "marketDailyFeeCad": "45.00",
+            "evaluationDate": "2026-12-30"
+          },
+          478800
+        ],
+        "basis": "CA-CWELCC-BOUNDARY-NB-MAY1-SWITCH"
+      },
+      "bpa16452TaxFloorBoundary": {
+        "field": "taxableIncomeCad",
+        "outputId": "federalTaxSavingsCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "earnedIncomeCad": "50000.00",
+            "taxableIncomeCad": "16452.00"
+          },
+          0
+        ],
+        "at": [
+          {
+            "earnedIncomeCad": "50000.00",
+            "taxableIncomeCad": "16552.00"
+          },
+          1400
+        ],
+        "after": [
+          {
+            "earnedIncomeCad": "50000.00",
+            "taxableIncomeCad": "17452.00"
+          },
+          14000
+        ],
+        "basis": "CA-CWELCC-BOUNDARY-BPA-16452"
+      },
+      "fedBracket58523Boundary": {
+        "field": "taxableIncomeCad",
+        "outputId": "federalTaxSavingsCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "earnedIncomeCad": "80000.00",
+            "taxableIncomeCad": "58523.00"
+          },
+          77616
+        ],
+        "at": [
+          {
+            "earnedIncomeCad": "80000.00",
+            "taxableIncomeCad": "62000.00"
+          },
+          100217
+        ],
+        "after": [
+          {
+            "earnedIncomeCad": "80000.00",
+            "taxableIncomeCad": "70000.00"
+          },
+          113652
+        ],
+        "basis": "CA-CWELCC-BOUNDARY-FED-58523"
+      },
+      "qcAbatement165Boundary": {
+        "field": "province",
+        "outputId": "federalTaxSavingsCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "province": "ON",
+            "marketDailyFeeCad": "9.65",
+            "earnedIncomeCad": "80000.00",
+            "taxableIncomeCad": "80000.00"
+          },
+          49852
+        ],
+        "at": [
+          {
+            "province": "QC",
+            "marketDailyFeeCad": "55.00",
+            "earnedIncomeCad": "80000.00",
+            "taxableIncomeCad": "80000.00"
+          },
+          41626
+        ],
+        "after": [
+          {
+            "province": "QC",
+            "marketDailyFeeCad": "55.00",
+            "earnedIncomeCad": "140000.00",
+            "taxableIncomeCad": "140000.00"
+          },
+          52795
+        ],
+        "basis": "CA-CWELCC-BOUNDARY-QC-ABATEMENT"
+      }
+    }
+  }
+}

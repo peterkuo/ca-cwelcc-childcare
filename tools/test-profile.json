@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "status": "confirmed",
+  "device": "general",
+  "checkedVersion": "v001",
+  "sources": [
+    {
+      "id": "devices",
+      "kind": "approved",
+      "source": "webapp-kit/design.md",
+      "section": "適用範圍與裝置優先順序",
+      "scope": "加拿大 2026 CWELCC $10/Day 托育補助與 CRA Form T778 (Line 21400) 聯邦抵稅試算（10 省 2026 上限／NB 5/1 雙規則／QC 9.65 加幣與 16.5% 減免／AB $326.25／BC CCFRI 與 $10/Day／SK >=10d／NS 固定減額／2026 14% 聯邦稅率與 $16,452 BPA）之桌機雙欄一屏、手機直橫向觸控與 A4 列印",
+      "reason": "一般全裝置法規試算工具，支援桌機鍵盤、手機觸控與離線單檔查核",
+      "version": "R219 r3"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "ca-cwelcc-childcare-2026",
+      "name": "選擇加拿大 10 省與 2026 規則期別（NB 5/1 前後），輸入方案、年齡層、DTC、人數、市場日費、月天數、月數、Earned/Taxable 所得與 Part C 例外週數，即時核對 CWELCC 節省、CRA Form T778 扣抵額、2026 聯邦節稅（含 $16,452 BPA 與 QC 16.5% 減免）與稅後淨支出",
+      "sources": ["devices"],
+      "environments": [
+        {
+          "id": "phone",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "portrait",
+          "css": { "min": [360, 740], "sample": [390, 844], "max": [1024, 1366] },
+          "dpr": [1],
+          "minimum": "頂列 ≤ 44px，首屏即見稅後年／月淨支出、CWELCC 省額與 CRA T778 聯邦節稅明細",
+          "fallback": "保留完整數值輸入、加減微調、情境切換與英法雙語介面",
+          "reason": "加拿大家長於手機快速比較各省 CWELCC 與私托稅後實付成本"
+        },
+        {
+          "id": "landscape",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "landscape",
+          "css": { "min": [740, 360], "sample": [844, 390], "max": [1366, 1024] },
+          "dpr": [1],
+          "minimum": "橫向寬度下無水平捲動或遮蓋，所有操作熱區 ≥ 44px",
+          "fallback": "維持垂直捲動與完整輸入結果對照",
+          "reason": "行動裝置橫向檢視與平板觸控畫面"
+        },
+        {
+          "id": "desktop",
+          "level": "primary",
+          "mobile": false,
+          "inputs": ["mouse", "keyboard"],
+          "hardware": [],
+          "orientation": "any",
+          "css": { "min": [640, 480], "sample": [1280, 800], "max": [1920, 1080] },
+          "dpr": [1],
+          "minimum": "1280×800 左輸入右結果雙欄一屏收斂，支援鍵盤輸入、CSV 匯出與乾淨 A4 列印",
+          "fallback": "窄視窗自動退回單欄卡片，保留全部功能",
+          "reason": "桌面瀏覽器核對 10 省托育上限、2/3 所得上限與 2026 聯邦稅階節稅"
+        }
+      ]
+    }
+  ]
+}

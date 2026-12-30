@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en" data-region="CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="description" content="Canada 2026 CWELCC $10/Day Childcare & CRA Form T778 (Line 21400) Calculator: 10 provincial fee caps (ON $22/d, QC $9.65/d + 16.5% abatement, AB $326.25/mo, BC CCFRI & $10/d, SK/MB/PE/NL/NB/NS) & 2026 14% federal tax brackets + $16,452 BPA — 100% offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Canada $10/Day Childcare & CRA T778 2026 Calculator">
+  <meta property="og:description" content="100% offline Canada 2026 CWELCC childcare cost and CRA Form T778 federal tax deduction calculator across 10 provinces in English and French.">
+  <title>Canada $10/Day Childcare &amp; CRA T778 2026 Calculator</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="CA">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L9.5 8.5 4 7l3 5.5L3 15l6.5.5L12 22l2.5-6.5L21 15l-4-2.5L20 7l-5.5 1.5z"/></svg>
+          <strong id="appTitle" data-text="appTitle">CA $10/Day Childcare 2026</strong>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">CA · 2026</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Undo" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Redo" disabled>↷</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Help &amp; settings" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">2026 Canada CWELCC provincial caps &amp; CRA Form T778 (14% lowest bracket, $16,452 BPA). Check canada.ca and your province for 2027 updates.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span data-text="storageRecoveryMsg">Saved settings used a newer or unreadable format. Running on safe defaults.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Reset saved data</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Unexpected error. Reset inputs or reload the page.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Reset</button>
+    </div>
+
+    <div class="workbench-grid">
+      <section class="card hero-card" aria-live="polite">
+        <div class="hero-head">
+          <span id="heroLabelOut" class="label" data-text="heroLabel">Net Annualized Childcare Cost (Constant-Rate · 2026 Rule)</span>
+          <span id="statusPill" class="status-pill" data-status="ok" data-text="statusCwelccActive">CWELCC / Subsidized · T778 Active</span>
+        </div>
+
+        <div class="hero-metric">
+          <output id="heroPayOut" dir="ltr">C$4,541.83</output>
+          <span id="heroSubOut" class="sub-metric num" dir="ltr">C$378.49/mo net · Parent fee C$5,544.00/yr − Fed tax saved C$1,002.17/yr (72.27% total relief)</span>
+        </div>
+
+        <div class="compare-bars" aria-hidden="true">
+          <div class="bar-row">
+            <span class="bar-label" data-text="barMarketLabel">Market Baseline / yr</span>
+            <div class="bar-track"><span id="barMarketFill" class="bar-fill" style="width:100%"></span></div>
+            <strong id="barMarketVal" class="bar-val num" dir="ltr">C$16,380.00</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barReliefLabel">CWELCC + Fed Tax Relief</span>
+            <div class="bar-track"><span id="barReliefFill" class="bar-fill is-winner" style="width:72.3%"></span></div>
+            <strong id="barReliefVal" class="bar-val num save-text" dir="ltr">C$11,838.17</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barNetLabel">Net After-Tax Cost / yr</span>
+            <div class="bar-track"><span id="barNetFill" class="bar-fill is-accent" style="width:27.7%"></span></div>
+            <strong id="barNetVal" class="bar-val num accent-text" dir="ltr">C$4,541.83</strong>
+          </div>
+        </div>
+
+        <div class="hero-foot-grid">
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiParentLabel">Parent Out-of-Pocket</span>
+            <strong id="parentOut" class="num" dir="ltr">C$5,544.00/yr</strong>
+            <small id="parentSub" class="cell-sub num" dir="ltr">C$462.00/mo · ON $22.00/day cap</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiCwelccLabel">CWELCC Fee Savings</span>
+            <strong id="cwelccOut" class="num save-text" dir="ltr">C$10,836.00/yr</strong>
+            <small id="cwelccSub" class="cell-sub num" dir="ltr">vs C$16,380.00/yr market baseline</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiDeductLabel">CRA T778 Deduction</span>
+            <strong id="deductOut" class="num" dir="ltr">C$5,544.00</strong>
+            <small id="deductSub" class="cell-sub num" dir="ltr">Cap: C$8,000.00 child · C$41,333.33 (2/3)</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiFedTaxLabel">2026 Federal Tax Saved</span>
+            <strong id="fedTaxOut" class="num save-text" dir="ltr">C$1,002.17</strong>
+            <small id="fedTaxSub" class="cell-sub num" dir="ltr">2026 brackets (14%–33%) after C$16,452 BPA</small>
+          </div>
+        </div>
+
+        <p id="insightBanner" class="insight-banner" data-tone="info">Ontario caps enrolled CWELCC fees at $22.00/day. Your $5,544.00 CRA Line 21400 deduction straddles the $58,523 bracket (20.5% → 14.0%), saving C$1,002.17 in 2026 federal tax.</p>
+      </section>
+
+      <section class="card controls-card">
+        <div class="field preset-field">
+          <span class="label" data-text="presetSectionLabel">Quick 2026 Canada Scenarios</span>
+          <div class="preset-grid-4" role="group">
+            <button id="presetOnBtn" type="button" class="preset-btn" aria-pressed="true" data-text="presetOn62k">ON $22/d · $62k</button>
+            <button id="presetQcBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetQc80k">QC $9.65/d · $80k</button>
+            <button id="presetAbBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetAb2Kids">AB $326 · 2 Kids</button>
+            <button id="presetBcBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetBcInfant">BC CCFRI · Infant</button>
+          </div>
+        </div>
+
+        <div class="compact-pair-grid">
+          <div class="field">
+            <label for="provinceSelect" class="label" data-text="provinceLabel">Province (10 Provinces)</label>
+            <select id="provinceSelect">
+              <option value="ON" selected>Ontario (ON · $22/day cap)</option>
+              <option value="QC">Quebec (QC · $9.65/day CPE)</option>
+              <option value="AB">Alberta (AB · $326.25/mo flat)</option>
+              <option value="BC">British Columbia (BC · CCFRI / $10)</option>
+              <option value="MB">Manitoba (MB · $10/day)</option>
+              <option value="SK">Saskatchewan (SK · $217.50/mo)</option>
+              <option value="PE">Prince Edward Island (PE · $10/day)</option>
+              <option value="NL">Newfoundland &amp; Lab. (NL · $10/day)</option>
+              <option value="NB">New Brunswick (NB · $19/$16/day)</option>
+              <option value="NS">Nova Scotia (NS · −$23/−$18.25/d)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="periodSelect" class="label" data-text="periodLabel">2026 Rule Schedule (NB May 1)</label>
+            <select id="periodSelect">
+              <option value="2026_p2" selected data-text="periodP2Opt">From 1 May 2026 (NB $19/$16)</option>
+              <option value="2026_p1" data-text="periodP1Opt">1 Jan – 30 Apr 2026 (NB $21/$18)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label" data-text="programLabel">Childcare Program</span>
+          <div class="seg-grid-3" role="group">
+            <button id="progCwelccBtn" type="button" class="seg-btn" aria-pressed="true" data-text="progCwelccBtn">CWELCC / Subsidized</button>
+            <button id="progBc10Btn" type="button" class="seg-btn" aria-pressed="false" data-text="progBc10Btn">BC $10/Day Site</button>
+            <button id="progUnsubBtn" type="button" class="seg-btn" aria-pressed="false" data-text="progUnsubBtn">Private / Unsubsidized</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label" data-text="ageTierLabel">Child Age Tier (CWELCC &amp; CRA T778)</span>
+          <div class="seg-grid-4" role="group">
+            <button id="ageInfantBtn" type="button" class="seg-btn" aria-pressed="false" data-text="ageInfantBtn">Infant (&lt;2y)</button>
+            <button id="agePreschoolBtn" type="button" class="seg-btn" aria-pressed="true" data-text="agePreschoolBtn">Preschool (2–5y)</button>
+            <button id="ageKinderBtn" type="button" class="seg-btn" aria-pressed="false" data-text="ageKinderBtn">Kinder (5–6y)</button>
+            <button id="ageSchoolBtn" type="button" class="seg-btn" aria-pressed="false" data-text="ageSchoolBtn">School (7–16y)</button>
+          </div>
+        </div>
+
+        <div class="compact-pair-grid">
+          <div class="field">
+            <label for="marketDailyFeeInput" class="label" data-text="marketFeeLabel">Market Daily Fee (C$/day)</label>
+            <div class="stepper">
+              <button id="feeDown" type="button" aria-label="-5 CAD">−5</button>
+              <input size="1" id="marketDailyFeeInput" type="text" inputmode="decimal" autocomplete="off" value="65.00" dir="ltr">
+              <button id="feeUp" type="button" aria-label="+5 CAD">+5</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="careDaysInput" class="label" data-text="careDaysLabel">Care Days / Mo (1–23)</label>
+            <div class="stepper">
+              <button id="daysDown" type="button" aria-label="-1 day">−1</button>
+              <input size="1" id="careDaysInput" type="text" inputmode="numeric" autocomplete="off" value="21" dir="ltr">
+              <button id="daysUp" type="button" aria-label="+1 day">+1</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="compact-triple-grid">
+          <div class="field">
+            <label for="numChildrenInput" class="label" data-text="numChildrenLabel">Children (1–6)</label>
+            <div class="stepper">
+              <button id="kidsDown" type="button" aria-label="-1 child">−1</button>
+              <input size="1" id="numChildrenInput" type="text" inputmode="numeric" autocomplete="off" value="1" dir="ltr">
+              <button id="kidsUp" type="button" aria-label="+1 child">+1</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="monthsInput" class="label" data-text="monthsLabel">Months / Yr</label>
+            <div class="stepper">
+              <button id="monthsDown" type="button" aria-label="-1 month">−1</button>
+              <input size="1" id="monthsInput" type="text" inputmode="numeric" autocomplete="off" value="12" dir="ltr">
+              <button id="monthsUp" type="button" aria-label="+1 month">+1</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label" data-text="dtcLabel">DTC ($11k Limit)</span>
+            <div class="seg-grid-2" role="group">
+              <button id="dtcNoBtn" type="button" class="seg-btn" aria-pressed="true" data-text="dtcNoBtn">No</button>
+              <button id="dtcYesBtn" type="button" class="seg-btn" aria-pressed="false" data-text="dtcYesBtn">Yes (DTC)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="compact-pair-grid">
+          <div class="field">
+            <label for="earnedIncomeInput" class="label" data-text="earnedIncomeLabel">Earned Income (C$/yr · 2/3 Cap)</label>
+            <div class="stepper">
+              <button id="earnedDown" type="button" aria-label="-5000 CAD">−5k</button>
+              <input size="1" id="earnedIncomeInput" type="text" inputmode="decimal" autocomplete="off" value="62000.00" dir="ltr">
+              <button id="earnedUp" type="button" aria-label="+5000 CAD">+5k</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="taxableIncomeInput" class="label" data-text="taxableIncomeLabel">Taxable Income (C$/yr · BPA $16,452)</label>
+            <div class="stepper">
+              <button id="taxableDown" type="button" aria-label="-5000 CAD">−5k</button>
+              <input size="1" id="taxableIncomeInput" type="text" inputmode="decimal" autocomplete="off" value="62000.00" dir="ltr">
+              <button id="taxableUp" type="button" aria-label="+5000 CAD">+5k</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="compact-pair-grid">
+          <div class="field">
+            <span class="label" data-text="claimantModeLabel">CRA Form T778 Claimant</span>
+            <div class="seg-grid-2" role="group">
+              <button id="claimLowerBtn" type="button" class="seg-btn" aria-pressed="true" data-text="claimantLowerBtn">Lower-Income / Single</button>
+              <button id="claimHigherBtn" type="button" class="seg-btn" aria-pressed="false" data-text="claimantHigherBtn">Higher Spouse (Part C)</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="exceptionWeeksInput" class="label" data-text="exceptionWeeksLabel">Part C Weeks (0–52)</label>
+            <div class="stepper">
+              <button id="weeksDown" type="button" aria-label="-4 weeks">−4</button>
+              <input size="1" id="exceptionWeeksInput" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+              <button id="weeksUp" type="button" aria-label="+4 weeks">+4</button>
+            </div>
+          </div>
+        </div>
+
+        <p id="fieldErrorMsg" class="field-error" role="alert" hidden></p>
+      </section>
+
+      <section class="card actions-card">
+        <p id="formulaRuleBar" class="statutory-bar" data-text="formulaRuleBar">Exact BigInt CAD cents · 2026 Provincial CWELCC · CRA T778 ($8k/$5k/$11k) · 14% Bracket &amp; $16,452 BPA · QC 16.5% Abatement</p>
+        <div class="trace-meta" dir="ltr">
+          <span data-text="traceLabel">Active rule:</span>
+          <code id="traceRuleVal">—</code>
+        </div>
+
+        <button id="shareIncludeScenarioBtn" type="button" class="privacy-optin-btn" aria-pressed="false">
+          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span data-text="shareIncludeScenarioLabel">Include my income &amp; childcare # link when sharing</span>
+        </button>
+
+        <div class="action-row">
+          <button id="shareBtn" type="button" class="btn-primary">
+            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+            <span data-text="shareResultBtn">Share</span>
+          </button>
+          <button id="copySummary" type="button" class="btn-secondary">
+            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span data-text="copySummary">Copy</span>
+          </button>
+          <button id="exportCsvBtn" type="button" class="btn-ghost" data-text="exportCsvBtn">CSV</button>
+          <button id="printBtn" type="button" class="btn-ghost" data-text="printBtn">Print</button>
+          <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">Reset</button>
+        </div>
+
+        <div id="copyFallbackBox" class="copy-fallback" hidden>
+          <div class="copy-fallback-head">
+            <label for="copyFallbackArea" data-text="copyManualHint">Select and copy the CA 2026 Childcare summary:</label>
+            <button id="closeCopyFallbackBtn" type="button" class="btn-ghost" data-text="close">Close</button>
+          </div>
+          <textarea id="copyFallbackArea" rows="4" readonly></textarea>
+        </div>
+
+        <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort">Local informational estimate only (2026 CWELCC &amp; CRA Form T778 / ITA s. 63). Models federal tax after T4127 BPA phase-down assuming net income (Line 23600) = taxable income (Line 26000); excludes provincial taxes, BC ACCB, ON CARE, and QC unsubsidized credit.</p>
+      </section>
+    </div>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Help &amp; Settings</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+
+    <div class="lang-row">
+      <label for="language" data-text="language">Language</label>
+      <select id="language" aria-label="Language"></select>
+    </div>
+
+    <button id="saveLocalBtn" type="button" class="privacy-optin-btn" aria-pressed="false" style="margin-bottom:8px">
+      <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+      <span data-text="saveLocalLabel">Remember my inputs on this device (opt-in)</span>
+    </button>
+
+    <button id="share" type="button" class="share-top-btn">
+      <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+      <span data-text="share">Share app link</span>
+    </button>
+
+    <section class="help-section">
+      <h3 data-text="rulesHeading">2026 Provincial CWELCC Fee Caps &amp; Subsidies</h3>
+      <p data-text="rulesBody"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="scopeHeading">CRA Form T778 (Line 21400), 2026 BPA &amp; Quebec Abatement</h3>
+      <p data-text="scopeBody"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="disclaimerHeading">Privacy &amp; 100% Local Calculation</h3>
+      <p data-text="disclaimerBody"></p>
+    </section>
+
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="ca-cwelcc-childcare.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Version history</summary>
+      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=ca-cwelcc-childcare&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" hidden data-text="undo">Undo</button>
+  </div>
+</body>
+</html>
